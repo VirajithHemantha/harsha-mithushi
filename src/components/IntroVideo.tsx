@@ -7,16 +7,22 @@ interface IntroVideoProps {
 }
 
 const images = [
-  '/my/photo-5.jpg',
-  '/my/photo-1.jpg',
-  '/my/photo-3.jpg',
-  '/my/photo-6.jpg',
-  '/my/photo-7.jpg',
-  '/my/photo-2.jpg',
+  '/my/opt/photo-5-sm.webp',
+  '/my/opt/photo-1-sm.webp',
+  '/my/opt/photo-3-sm.webp',
+  '/my/opt/photo-6-sm.webp',
+  '/my/opt/photo-7-sm.webp',
+  '/my/opt/photo-2-sm.webp',
 ];
 
 export const IntroVideo: React.FC<IntroVideoProps> = ({ onComplete }) => {
   const [phase, setPhase] = useState<'enter' | 'exit'>('enter');
+
+  useEffect(() => {
+    // Fetch the hero photo in the background so it's ready when the intro ends
+    const hero = new Image();
+    hero.src = '/my/opt/photo-2.webp';
+  }, []);
 
   useEffect(() => {
     // Images fall one by one. Hold them for a bit.
@@ -36,7 +42,7 @@ export const IntroVideo: React.FC<IntroVideoProps> = ({ onComplete }) => {
   }, [onComplete]);
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden" style={bgImage('/bg/bg-frame.jpg', 0)}>
+    <div className="fixed inset-0 z-[200] flex items-center justify-center overflow-hidden" style={bgImage('/bg/opt/bg-frame.webp', 0)}>
       <AnimatePresence>
         {images.map((src, index) => {
           const rotations = [-12, 8, -6, 10, -8, 4];

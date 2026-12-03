@@ -50,6 +50,7 @@ export default function App() {
       <audio
         ref={audioRef}
         src="/paulyudin-wedding-485932.mp3"
+        preload="none"
         loop
       />
 

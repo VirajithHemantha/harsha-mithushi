@@ -11,7 +11,7 @@ export const HeroContent: React.FC = () => {
     <section aria-label="Hero — Save the Date" className="relative min-h-[100dvh] overflow-hidden flex items-center justify-center">
       <div className="absolute inset-0">
         <img
-          src="/my/photo-2.jpg"
+          src="/my/opt/photo-2.webp"
           alt="Harsha and Mithushi"
           className="h-full w-full object-cover object-[center_20%]"
           loading="eager"

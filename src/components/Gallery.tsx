@@ -4,13 +4,13 @@ import { theme } from '../theme';
 import { FloralDivider } from './Ornament';
 
 const galleryImages = [
-  { id: 1, src: '/my/photo-5.jpg', aspectRatio: '2/3', rotate: '0deg' },
-  { id: 2, src: '/my/photo-3.jpg', aspectRatio: '1/1', rotate: '0.4deg' },
-  { id: 3, src: '/my/photo-1.jpg', aspectRatio: '538/852', rotate: '-0.35deg' },
-  { id: 4, src: '/my/photo-6.jpg', aspectRatio: '2/3', rotate: '0deg' },
-  { id: 5, src: '/my/photo-2.jpg', aspectRatio: '708/1280', rotate: '0.4deg' },
-  { id: 6, src: '/my/photo-4.jpg', aspectRatio: '9/16', rotate: '-0.35deg' },
-  { id: 7, src: '/my/photo-7.jpg', aspectRatio: '2/3', rotate: '0deg' },
+  { id: 1, src: '/my/opt/photo-5-sm.webp', aspectRatio: '2/3', rotate: '0deg' },
+  { id: 2, src: '/my/opt/photo-3-sm.webp', aspectRatio: '1/1', rotate: '0.4deg' },
+  { id: 3, src: '/my/opt/photo-1-sm.webp', aspectRatio: '538/852', rotate: '-0.35deg' },
+  { id: 4, src: '/my/opt/photo-6-sm.webp', aspectRatio: '2/3', rotate: '0deg' },
+  { id: 5, src: '/my/opt/photo-2-sm.webp', aspectRatio: '708/1280', rotate: '0.4deg' },
+  { id: 6, src: '/my/opt/photo-4-sm.webp', aspectRatio: '9/16', rotate: '-0.35deg' },
+  { id: 7, src: '/my/opt/photo-7-sm.webp', aspectRatio: '2/3', rotate: '0deg' },
 ];
 
 export const Gallery: React.FC = () => {

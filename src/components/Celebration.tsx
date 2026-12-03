@@ -53,7 +53,7 @@ export const Celebration: React.FC = () => {
         >
           <div className="relative overflow-hidden mx-auto max-w-2xl rounded-t-[10rem] p-2" style={{ background: theme.ivory, border: `1.5px solid ${theme.gold}` }}>
             <div className="aspect-[4/3] w-full overflow-hidden rounded-t-[9.5rem]">
-              <img src="/my/photo-3.jpg" alt="Harsha and Mithushi" className="h-full w-full object-cover object-[center_40%]" loading="lazy" decoding="async" />
+              <img src="/my/opt/photo-3.webp" alt="Harsha and Mithushi" className="h-full w-full object-cover object-[center_40%]" loading="lazy" decoding="async" />
             </div>
           </div>
         </motion.div>

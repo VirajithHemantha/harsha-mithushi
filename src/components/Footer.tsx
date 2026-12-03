@@ -4,7 +4,7 @@ import { DiamondRule, FloralDivider } from './Ornament';
 
 export const Footer: React.FC = () => {
   return (
-    <footer aria-label="Footer" className="relative py-20 sm:py-28 px-6 text-center overflow-hidden" style={{ ...bgImage('/bg/bg-silk.jpg', 0.3), backgroundPosition: 'center bottom', borderTop: `1px solid ${theme.gold}55` }}>
+    <footer aria-label="Footer" className="relative py-20 sm:py-28 px-6 text-center overflow-hidden" style={{ ...bgImage('/bg/opt/bg-silk.webp', 0.3), backgroundPosition: 'center bottom', borderTop: `1px solid ${theme.gold}55` }}>
       <div className="relative mx-auto max-w-lg">
         <div className="mb-7"><DiamondRule /></div>
 

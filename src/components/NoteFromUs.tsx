@@ -41,7 +41,7 @@ export const NoteFromUs: React.FC = () => {
           >
             <div className="relative mx-auto w-full max-w-sm md:max-w-none px-3 py-6 sm:px-4 sm:py-8">
               <div className="overflow-hidden rounded-t-full p-2" style={{ background: theme.pearl, border: `1.5px solid ${theme.gold}`, boxShadow: '0 24px 50px -24px rgba(168,130,63,0.5)' }}>
-                <img src="/my/photo-7.jpg" alt="Harsha and Mithushi" className="aspect-[3/4] w-full object-cover rounded-t-full" loading="lazy" decoding="async" />
+                <img src="/my/opt/photo-7-sm.webp" alt="Harsha and Mithushi" className="aspect-[3/4] w-full object-cover rounded-t-full" loading="lazy" decoding="async" />
               </div>
             </div>
           </motion.div>

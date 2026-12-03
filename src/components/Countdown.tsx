@@ -33,7 +33,7 @@ export const Countdown: React.FC<CountdownProps> = ({ targetDate }) => {
   ];
 
   return (
-    <section aria-label="Countdown" id="countdown" className="relative py-20 sm:py-28 px-6 overflow-hidden" style={bgImage('/bg/bg-silk.jpg', 0.2)}>
+    <section aria-label="Countdown" id="countdown" className="relative py-20 sm:py-28 px-6 overflow-hidden" style={bgImage('/bg/opt/bg-silk.webp', 0.2)}>
       <div className="flex justify-center mb-10 sm:mb-14">
         <FloralDivider />
       </div>

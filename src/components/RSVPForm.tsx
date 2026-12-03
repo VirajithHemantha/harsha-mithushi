@@ -56,7 +56,7 @@ export const RSVPForm: React.FC = () => {
           cursor: not-allowed;
         }
       `}} />
-      <section className="py-20 sm:py-28 px-6 text-[#A8823F]" style={{ ...bgImage('/bg/bg-floral.jpg', 0.45), backgroundPosition: 'right center' }}>
+      <section className="py-20 sm:py-28 px-6 text-[#A8823F]" style={{ ...bgImage('/bg/opt/bg-floral.webp', 0.45), backgroundPosition: 'right center' }}>
         <div className="mx-auto max-w-xl text-center">
           <p className="text-[10px] font-medium uppercase tracking-[0.6em] mb-3 text-[#7A6A55] font-sans">
             Kindly respond
