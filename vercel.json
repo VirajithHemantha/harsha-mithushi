@@ -1,6 +1,6 @@
 {
   "buildCommand": "rm -rf node_modules && npm install && vite build",
   "rewrites": [
-    { "source": "/((?!assets/|my/|bg/|og-image\.jpg|favicon).*)", "destination": "/index.html" }
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
