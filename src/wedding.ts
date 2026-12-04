@@ -4,6 +4,9 @@ export const wedding = {
   brideName: 'Mithushi',
 } as const;
 
+/** Live site address — invitation links from /admin always use this, even when /admin is opened locally. */
+export const SITE_URL = 'https://harsha-mithushi-wedding.vercel.app';
+
 export const PREFIXES = ['Mr.', 'Mrs.', 'Miss', 'Mr. & Mrs.', 'Family', 'Dear'] as const;
 export type Prefix = (typeof PREFIXES)[number];
 

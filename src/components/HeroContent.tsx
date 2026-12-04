@@ -2,11 +2,8 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { theme } from '../theme';
 import { FloralDivider } from './Ornament';
-import { getGuestFromPath } from '../wedding';
 
 export const HeroContent: React.FC = () => {
-  const guest = getGuestFromPath(window.location.pathname);
-
   return (
     <section aria-label="Hero — Save the Date" className="relative min-h-[100dvh] overflow-hidden flex items-center justify-center">
       <div className="absolute inset-0">
@@ -61,20 +58,6 @@ export const HeroContent: React.FC = () => {
         <p className="mt-2 text-xs sm:text-sm font-light font-sans tracking-[0.2em] uppercase" style={{ color: '#F3E3BD', textShadow: '0 1px 12px rgba(0,0,0,0.4)' }}>
           Saminro Grand Palace
         </p>
-
-        {guest && (
-          <motion.div
-            className="mt-10 px-7 py-5 rounded-sm max-w-md"
-            style={{ background: 'rgba(255,253,247,0.14)', border: '1px solid rgba(212,175,98,0.7)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)' }}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 1 }}
-          >
-            <p className="text-[10px] uppercase tracking-[0.4em] font-sans" style={{ color: 'rgba(255,253,247,0.85)' }}>We cordially invite</p>
-            <p className="font-display italic my-1.5 break-words" style={{ fontSize: 'clamp(1.6rem, 6vw, 2.4rem)', color: '#F3E3BD', textShadow: '0 2px 18px rgba(0,0,0,0.4)' }}>{guest}</p>
-            <p className="text-xs sm:text-sm font-light font-sans" style={{ color: 'rgba(255,253,247,0.9)' }}>to celebrate our special day with us.</p>
-          </motion.div>
-        )}
       </motion.div>
 
       <motion.div

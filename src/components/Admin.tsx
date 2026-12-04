@@ -9,6 +9,7 @@ import {
   buildInviteLink,
   buildInviteMessage,
   wedding,
+  SITE_URL,
 } from '../wedding';
 import { FloralDivider } from './Ornament';
 
@@ -62,7 +63,7 @@ export const Admin: React.FC = () => {
       return;
     }
     setError(null);
-    const link = buildInviteLink(window.location.origin, displayName);
+    const link = buildInviteLink(SITE_URL, displayName);
     setGenerated({ displayName, link, message: buildInviteMessage(displayName, link) });
   };
 

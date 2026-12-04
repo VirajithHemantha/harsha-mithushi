@@ -14,6 +14,7 @@ import { Footer } from './components/Footer';
 import { IntroVideo } from './components/IntroVideo';
 
 import { HeroContent } from './components/HeroContent';
+import { GuestInvite } from './components/GuestInvite';
 import { CornerFlowers } from './components/CornerFlowers';
 
 export default function App() {
@@ -77,6 +78,8 @@ export default function App() {
 
 
             <HeroContent />
+
+            <GuestInvite />
 
             <Countdown targetDate={weddingDate} />
 

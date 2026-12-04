@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
-import { submitToGoogleSheet } from '../googleSheets';
+import { submitToGoogleSheet, SheetNotConfiguredError } from '../googleSheets';
+import { getGuestFromPath } from '../wedding';
 import { bgImage } from '../theme';
 
 export const RSVPForm: React.FC = () => {
-  const [name, setName] = useState('');
+  // Pre-filled from the personalised invitation link (e.g. /Mr.%20Sanjaya → "Mr. Sanjaya")
+  const [invitedAs] = useState(() => getGuestFromPath(window.location.pathname) ?? '');
+  const [name, setName] = useState(invitedAs);
+  const [submittedStatus, setSubmittedStatus] = useState<'Accepts' | 'Declines' | null>(null);
+  const [wasUpdate, setWasUpdate] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -17,15 +22,22 @@ export const RSVPForm: React.FC = () => {
     setIsSubmitting(true);
     setError(null);
     try {
-      await submitToGoogleSheet('rsvp', { 
-        name, 
-        status, 
-        submittedAt: new Date().toISOString() 
+      const result = await submitToGoogleSheet('rsvp', {
+        name: name.trim(),
+        status,
+        invitedAs,
+        submittedAt: new Date().toISOString(),
       });
+      setWasUpdate(result.updated);
+      setSubmittedStatus(status);
       setSubmitted(true);
     } catch (err) {
       console.error(err);
-      setError('Failed to submit RSVP. Please try again.');
+      setError(
+        err instanceof SheetNotConfiguredError
+          ? 'RSVP is not available yet. Please contact the couple directly.'
+          : 'Failed to submit RSVP. Please try again.',
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -87,8 +99,11 @@ export const RSVPForm: React.FC = () => {
           <div>
             {submitted ? (
               <div className="text-center p-6 border border-[#D4AF62]/60 rounded-2xl bg-[#FFFDF7]">
-                <p className="text-lg font-serif text-[#A8823F] mb-2">Thank you!</p>
-                <p className="text-sm font-sans text-[#4A3E30]">Your response has been recorded.</p>
+                <p className="text-lg font-serif text-[#A8823F] mb-2">Thank you{name.trim() ? `, ${name.trim()}` : ''}!</p>
+                <p className="text-sm font-sans text-[#4A3E30]">
+                  {submittedStatus === 'Accepts' ? 'We can’t wait to celebrate with you 🤍' : 'You will be missed — thank you for letting us know.'}
+                  {wasUpdate && <span className="block mt-1 text-xs opacity-75">Your earlier response has been updated.</span>}
+                </p>
               </div>
             ) : (
               <div className="flex flex-col gap-6 items-center w-full max-w-xs mx-auto">
